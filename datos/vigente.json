@@ -1,13 +1,13 @@
 {
  "available": true,
- "release": 494975711,
- "asset": 929462167,
- "tag": "v1.2.2",
- "size": 7735942,
- "sha256": "53624abcdd1da6c262f87ac3552e58f40fe596e179280645d5f7ac2bc0ab8698",
- "published": "2026-12-23T17:37:18Z",
+ "release": 495235945,
+ "asset": 930470692,
+ "tag": "v1.2.3",
+ "size": 7736054,
+ "sha256": "cbaee771baddc639b45e4e414ef3f599e9e20122ebc685e182e0e99b16c1fe80",
+ "published": "2026-12-23T21:09:49Z",
  "minSdk": 26,
- "code": 5,
- "manifest": 929462166,
- "manifestDigest": "sha256:af384aa5bf1aaa2868e00e7a23910832e86115dec6c8141a47c12307df401f37"
+ "code": 6,
+ "manifest": 930470690,
+ "manifestDigest": "sha256:1b000a27499c20222966dcf7c805f5bb5799036c3e81059eb567abbb4652faff"
 }
