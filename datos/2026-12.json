@@ -132,5 +132,39 @@
    }
   ],
   "latest": "v1.2.3"
+ },
+ {
+  "utc": "2026-12-23T21:11:40Z",
+  "rows": [
+   {
+    "asset": 929462167,
+    "release": 494975711,
+    "version": "1.2.2",
+    "tag": "v1.2.2",
+    "name": "OrganizadorDeApps.apk",
+    "published": "2026-12-23T17:37:18Z",
+    "created": "2026-12-23T17:37:00Z",
+    "size": 7735942,
+    "sha256": "53624abcdd1da6c262f87ac3552e58f40fe596e179280645d5f7ac2bc0ab8698",
+    "count": 7,
+    "state": "publicada",
+    "delta": 0
+   },
+   {
+    "asset": 930470692,
+    "release": 495235945,
+    "version": "1.2.3",
+    "tag": "v1.2.3",
+    "name": "OrganizadorDeApps.apk",
+    "published": "2026-12-23T21:09:49Z",
+    "created": "2026-12-23T21:09:33Z",
+    "size": 7736054,
+    "sha256": "cbaee771baddc639b45e4e414ef3f599e9e20122ebc685e182e0e99b16c1fe80",
+    "count": 0,
+    "state": "publicada",
+    "delta": 0
+   }
+  ],
+  "latest": "v1.2.3"
  }
 ]
