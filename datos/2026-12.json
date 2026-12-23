@@ -78,5 +78,25 @@
    }
   ],
   "latest": "v1.2.2"
+ },
+ {
+  "utc": "2026-12-23T19:39:37Z",
+  "rows": [
+   {
+    "asset": 929462167,
+    "release": 494975711,
+    "version": "1.2.2",
+    "tag": "v1.2.2",
+    "name": "OrganizadorDeApps.apk",
+    "published": "2026-12-23T17:37:18Z",
+    "created": "2026-12-23T17:37:00Z",
+    "size": 7735942,
+    "sha256": "53624abcdd1da6c262f87ac3552e58f40fe596e179280645d5f7ac2bc0ab8698",
+    "count": 6,
+    "state": "publicada",
+    "delta": 1
+   }
+  ],
+  "latest": "v1.2.2"
  }
 ]
