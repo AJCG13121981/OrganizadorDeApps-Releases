@@ -1,13 +1,15 @@
 """Observaciones públicas de APK. Uso: python observar.py DIRECTORIO [--baseline ARCHIVO]."""
 import argparse
+import hashlib
+import time
 import datetime as dt
 import json
 import os
 from pathlib import Path
 import re
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
-from urllib.request import Request, urlopen
+from urllib.request import Request, urlopen, HTTPRedirectHandler, build_opener
 
 REPO = "AJCG13121981/OrganizadorDeApps-Releases"
 API = "https://api.github.com/repos/" + REPO
@@ -29,15 +31,34 @@ def put(path, data):
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     os.replace(tmp, path)
 
-def fetch(url, limit=12_000_000):
-    request = Request(url, headers={"User-Agent":"OrganizadorDeApps-distribucion",
-        "Accept":"application/json", "Cache-Control":"no-cache", "X-GitHub-Api-Version":"2022-11-28"})
-    with urlopen(request, timeout=25) as response:
-        if urlparse(response.url).scheme != "https":
-            raise ValueError("Redirección inesperada")
-        raw = response.read(limit + 1)
-    if len(raw) > limit:
-        raise ValueError("Respuesta demasiado grande")
+class SinRedireccion(HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        return None
+
+def fetch(url, limit=12_000_000, expected=None):
+    headers = {"User-Agent":"OrganizadorDeApps-distribucion", "Accept":"application/json",
+               "Cache-Control":"no-cache", "X-GitHub-Api-Version":"2022-11-28"}
+    op = urlopen
+    if url.startswith(API+"/") and os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("GH_TOKEN"):
+        headers["Authorization"] = "Bearer " + os.environ["GH_TOKEN"]
+        op = build_opener(SinRedireccion()).open
+    for attempt in range(3):
+        try:
+            with op(Request(url,headers=headers),timeout=15) as response:
+                if urlparse(response.url).scheme != "https":
+                    raise ValueError("Redirección inesperada")
+                raw = response.read(limit+1)
+            break
+        except HTTPError as exc:
+            if attempt==2 or exc.code not in (403,429,500,502,503,504):
+                print("Respuesta HTTP",exc.code,"en",urlparse(url).hostname)
+                raise
+        except (URLError,TimeoutError):
+            if attempt==2:
+                raise
+        time.sleep(2**(attempt+1))
+    if len(raw)>limit or expected is not None and "sha256:"+hashlib.sha256(raw).hexdigest()!=expected:
+        raise ValueError("Longitud o huella de metadatos inesperada")
     return json.loads(raw)
 
 def releases():
@@ -46,7 +67,7 @@ def releases():
         batch = fetch(f"{API}/releases?per_page=100&page={page}")
         if not isinstance(batch, list):
             raise ValueError("Lista incompleta")
-        found.extend(batch)
+        found.extend(r for r in batch if not r["draft"] and not r["prerelease"])
         if len(batch) < 100:
             if len({r["id"] for r in found}) != len(found):
                 raise ValueError("Las páginas cambiaron durante la consulta")
@@ -113,7 +134,10 @@ def metadata(items):
         url = WEB + row["tag"] + "/actualizacion.json"
         if manifest_asset["browser_download_url"] != url:
             raise ValueError("Manifiesto ajeno")
-        data = fetch(url, 16384)
+        digest = manifest_asset.get("digest")
+        if not digest or not re.fullmatch("sha256:[0-9a-f]{64}", digest):
+            raise ValueError("Manifiesto sin huella")
+        data = fetch(url, 16384, expected=digest)
         if not (data["schemaVersion"] == 1 and data["applicationId"] == "com.angel.organizadordeapps"
                 and data["apkFileName"] == APK and data["versionName"] == row["version"]
                 and data["releaseTag"] == row["tag"] and data["sizeBytes"] == row["size"]
