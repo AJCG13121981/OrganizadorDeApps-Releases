@@ -1,1 +1,4 @@
-{"utc":"2026-12-23T19:28:16Z","ok":false,"mensaje":"Consulta incompleta. Se conserva la última observación válida."}
+{
+ "utc": "2026-12-23T19:30:16Z",
+ "ok": true
+}
