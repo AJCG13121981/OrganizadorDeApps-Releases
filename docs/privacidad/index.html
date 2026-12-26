@@ -19,7 +19,7 @@
 </div></header>
 <main id="contenido" tabindex="-1">
   <div class="hero"><div class="wrap hero-grid">
-    <div><p class="scope">Organizador de Apps · Edición de Google Play</p><h1>Política de privacidad</h1><p class="meta">Entrada en vigor y última revisión el 25 de diciembre de 2026.</p></div>
+    <div><p class="scope">Organizador de Apps · Edición de Google Play</p><h1>Política de privacidad</h1><p class="meta">Entrada en vigor el 25 de diciembre de 2026. Última revisión el 26 de diciembre de 2026.</p></div>
     <section id="resumen" class="summary">
 <h2>Tu privacidad en pocas palabras</h2>
 <p>Tus familias y tus accesos se guardan en el teléfono. El Organizador no envía al desarrollador la lista de tus aplicaciones. Puedes usarlo sin cuenta, anuncios ni suscripciones.</p>
@@ -57,16 +57,25 @@
 </section>
 <section id="copias">
 <h2>Copias de seguridad</h2>
-<p>Para guardar una copia, pulsa el botón de copia de seguridad y elige «Guardar una copia». Android te pide un destino. El Organizador solicita archivos locales. Si más tarde compartes el archivo o una carpeta se sincroniza con la nube, el destinatario o el proveedor podrá tratarlo.</p>
-<p>El archivo JSON está sin cifrar. Incluye nombres, emojis, posiciones, identificadores de las familias y de las apps vinculadas, el orden, la fecha de la copia y la versión del Organizador. Guárdalo en una carpeta privada. Quien pueda abrirlo podrá saber cómo has organizado tus aplicaciones.</p>
-<p>Para importar, elige «Recuperar una copia», selecciona el archivo y revisa el resumen. Solo al confirmar se sustituye tu organización. Durante la recuperación se guarda temporalmente una copia privada para proteger los datos si el proceso se interrumpe.</p>
-<p>Android también puede guardar tus familias y vínculos en su servicio de copia o trasladarlos a otro dispositivo. Depende de tus ajustes y del fabricante. Puedes revisar estas opciones en los ajustes de copia de seguridad de Android.</p>
+<h3>Guardar una copia en el teléfono</h3>
+<p>En la versión 1.2.5, abre «Copia de seguridad» y pulsa «Guardar una copia». El Organizador elige el destino y comprueba que el archivo se pueda leer. Tú decides cuándo guardar. Si tu organización coincide con la última copia de referencia, el Organizador te avisa y evita crear un duplicado.</p>
+<p>En Android 10 y versiones posteriores, las copias se guardan en la carpeta «Organizador de Apps» de Descargas. En Android 8 y 9 se guardan en el espacio privado de la aplicación. En estas dos versiones puedes autorizar una carpeta dedicada para conservarlas fuera de ese espacio.</p>
+<h3>Elegir una fecha y deshacer una recuperación</h3>
+<p>Al abrir «Recuperar una copia» verás hasta tres tarjetas con fecha y número de familias y aplicaciones. Toca la fecha, revisa el resumen y confirma. Si hay más archivos disponibles, podrás consultarlos. También puedes abrir un archivo de copia anterior desde «Abrir otra copia». En la versión 1.2.4 se elegían el archivo o el destino con el selector de Android.</p>
+<p>La app conserva las tres últimas copias propias verificadas. Al rotar el historial, solo puede eliminar un archivo antiguo que reconozca como propio, siga íntegro y tenga permiso para borrar. Protege las copias importadas y los archivos de instalaciones anteriores. Un archivo modificado o inaccesible puede permanecer en su carpeta.</p>
+<p>Antes de sustituir tu organización, la app guarda una instantánea privada para «Deshacer la recuperación» y registra la operación por si se interrumpe. Puedes deshacer la última recuperación que cambió tus familias. Si has hecho cambios después, tendrás que confirmarlo antes de volver atrás. La información privada para deshacer se sustituye en la siguiente recuperación que cambie la organización o se retira al deshacerla.</p>
+<h3>Qué contiene el archivo y quién puede leerlo</h3>
+<p>El archivo de copia es un JSON sin cifrar. Contiene los nombres y emojis de las familias, sus identificadores y posiciones, los huecos, los identificadores de las aplicaciones vinculadas y su orden. También contiene identificadores internos de la organización, la fecha, la versión y una huella que sirve para comprobar la integridad del archivo. Las aplicaciones y lo que guardas dentro de ellas se instalan o recuperan por separado.</p>
+<p>Para trasladar la organización a otro teléfono, abre «Otras opciones» y «Guardar en otro lugar». Android te permite elegir el destino. El Organizador solicita archivos o carpetas locales. Quien tenga acceso al JSON podrá leerlo. Si compartes el archivo o la carpeta se sincroniza por tu decisión o por la configuración del teléfono, el destinatario o el proveedor podrá tratarlo.</p>
+<h3>Copias del sistema Android</h3>
+<p>Además de esos archivos, Android puede guardar las familias y sus vínculos en su servicio de copia o trasladarlos a otro dispositivo, según tus ajustes y el fabricante. El catálogo del historial y la instantánea para deshacer se guardan aparte, en el espacio privado excluido de la copia automática de Android. Puedes revisar las opciones de copia y transferencia en los ajustes del sistema.</p>
 </section>
 <section id="borrado">
 <h2>Cómo borrar tus datos</h2>
 <p>Puedes quitar una app de una familia sin desinstalarla. Para eliminar una familia, quita primero sus apps, mantén pulsado el botón de la familia y elige «Eliminar». La organización se conserva hasta que la cambies, la sustituyas por una copia o la borres.</p>
-<p>Para borrar toda la organización local, abre la información de Organizador de Apps en los ajustes de Android y elige «Borrar datos» o «Borrar almacenamiento». Desinstalar también elimina los datos privados de esa instalación.</p>
-<p>Un JSON exportado puede seguir en su carpeta o en la nube después de desinstalar. Bórralo en cada destino que hayas usado. Revisa también las copias del sistema si quieres evitar que Android restaure una organización anterior. AJCG no puede entrar en tu teléfono ni eliminar por ti esas copias.</p>
+<p>Para borrar los datos privados de esta instalación, abre la información de Organizador de Apps en los ajustes de Android y elige «Borrar datos» o «Borrar almacenamiento». Desinstalar también elimina las preferencias, el catálogo del historial, la información privada para deshacer y las copias que sigan en el espacio privado de la aplicación.</p>
+<p>Los JSON de Descargas, de una carpeta autorizada o de una exportación manual pueden seguir allí al desinstalar. Tras reinstalar puede ser necesario volver a autorizar la carpeta mediante «Buscar mis copias» o elegir el archivo con «Abrir otra copia».</p>
+<p>Para retirar esos archivos, bórralos con el gestor de archivos en cada destino que hayas usado, incluidas las carpetas sincronizadas. Vacía sus papeleras si las tienen y revisa las copias del sistema en los ajustes de Android. Si enviaste una copia a otra persona, tendrás que pedírselo también a ella. AJCG no puede entrar en tu teléfono ni eliminar por ti esos archivos.</p>
 </section>
 <section id="servicios">
 <h2>Google Play y esta página</h2>
